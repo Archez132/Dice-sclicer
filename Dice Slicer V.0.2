@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dice sclicer V0.2 — USA Fairyweight Combat Robot Build Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FF2020;
+    --orange: #FF6B00;
+    --yellow: #FFD600;
+    --dark: #0A0A0A;
+    --mid: #111111;
+    --panel: #181818;
+    --border: #2A2A2A;
+    --text: #E0E0E0;
+    --muted: #777;
+    --green: #00FF88;
+    --blue: #00AAFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a0000 0%, #0d0d0d 50%, #001a0d 100%);
+    border-bottom: 2px solid var(--red);
+    padding: 40px 40px 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 40px,
+      rgba(255,32,32,0.03) 40px, rgba(255,32,32,0.03) 41px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 40px,
+      rgba(255,32,32,0.03) 40px, rgba(255,32,32,0.03) 41px
+    );
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  header h1 span { color: var(--red); }
+  .header-sub {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+  }
+  .header-stats {
+    display: flex; gap: 30px; flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-left: 3px solid var(--red);
+  }
+  .stat-label { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .stat-val { font-family: 'Orbitron', monospace; font-size: 18px; font-weight: 700; color: var(--yellow); }
+
+  /* NAV */
+  nav {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; flex-wrap: wrap; gap: 0;
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav a {
+    display: block; padding: 14px 18px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px; letter-spacing: 1px;
+    color: var(--muted); text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--red); border-bottom-color: var(--red); }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 30px; }
+  section { padding: 50px 0; border-bottom: 1px solid var(--border); }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 30px;
+  }
+  .section-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--red); background: rgba(255,32,32,0.1);
+    border: 1px solid var(--red);
+    padding: 3px 10px;
+  }
+  h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin: 22px 0 10px;
+    text-transform: uppercase;
+  }
+  h4 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px; color: var(--yellow);
+    margin: 16px 0 6px;
+  }
+  p { color: var(--text); margin-bottom: 12px; }
+  strong { color: var(--yellow); }
+  a { color: var(--blue); }
+  a:hover { color: var(--green); }
+
+  /* PARTS TABLE */
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .part-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--orange);
+    padding: 18px 20px;
+    position: relative;
+  }
+  .part-card.featured { border-top-color: var(--red); }
+  .part-card.aliexpress { border-top-color: #FF6600; }
+  .part-card.non-ali { border-top-color: var(--blue); }
+  .part-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px; font-weight: 700;
+    color: #fff; margin-bottom: 6px;
+  }
+  .part-source {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 1px;
+    padding: 2px 8px; display: inline-block;
+    margin-bottom: 10px;
+  }
+  .part-source.ali { background: rgba(255,102,0,0.15); color: #FF6600; border: 1px solid #FF6600; }
+  .part-source.spec { background: rgba(0,170,255,0.1); color: var(--blue); border: 1px solid var(--blue); }
+  .part-detail { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .part-price {
+    font-family: 'Orbitron', monospace;
+    font-size: 20px; font-weight: 700;
+    color: var(--green);
+  }
+  .part-link {
+    display: block; margin-top: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; word-break: break-all;
+    color: var(--blue);
+  }
+  .part-weight {
+    position: absolute; top: 12px; right: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 2px 8px;
+  }
+
+  /* BUDGET BAR */
+  .budget-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin-top: 30px;
+  }
+  .budget-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .budget-row:last-child { border-bottom: none; }
+  .budget-label { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--muted); }
+  .budget-val { font-family: 'Orbitron', monospace; font-size: 14px; color: var(--text); }
+  .budget-total { color: var(--green) !important; font-size: 22px !important; }
+  .budget-remaining { color: var(--yellow) !important; }
+  .progress-bar {
+    height: 8px; background: #222;
+    border: 1px solid var(--border);
+    margin-top: 16px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--green), var(--yellow), var(--red));
+    transition: width 1s;
+  }
+
+  /* WEIGHT TABLE */
+  .weight-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  .weight-table th {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; letter-spacing: 2px; color: var(--muted);
+    text-align: left; padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .weight-table td {
+    padding: 9px 12px; font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .weight-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .wt-total td { font-weight: 700; color: var(--yellow); border-top: 2px solid var(--border); }
+
+  /* PROS/CONS */
+  .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+  @media(max-width:600px) { .pros-cons { grid-template-columns: 1fr; } }
+  .pros, .cons {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+  .pros { border-top: 3px solid var(--green); }
+  .cons { border-top: 3px solid var(--red); }
+  .pros h4 { color: var(--green); margin-top: 0; }
+  .cons h4 { color: var(--red); margin-top: 0; }
+  .pros ul, .cons ul { list-style: none; padding: 0; }
+  .pros li::before { content: '✓ '; color: var(--green); font-weight: 700; }
+  .cons li::before { content: '✗ '; color: var(--red); font-weight: 700; }
+  .pros li, .cons li { padding: 5px 0; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+
+  /* DIAGRAMS */
+  .diagram-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    margin: 20px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+  }
+  pre {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    line-height: 1.5;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .wiring-diagram pre { color: #00FF88; }
+  .exploded pre { color: #AAE0FF; }
+
+  /* TACTICS */
+  .tactic-card {
+    background: var(--panel);
+    border-left: 4px solid var(--orange);
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+  .tactic-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px; color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  /* ALERT BOXES */
+  .alert {
+    padding: 16px 20px; margin: 16px 0;
+    border-left: 4px solid var(--yellow);
+    background: rgba(255,214,0,0.06);
+    font-size: 14px;
+  }
+  .alert.danger { border-color: var(--red); background: rgba(255,32,32,0.06); }
+  .alert.tip { border-color: var(--green); background: rgba(0,255,136,0.05); }
+  .alert-title { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--yellow); margin-bottom: 6px; }
+  .alert.danger .alert-title { color: var(--red); }
+  .alert.tip .alert-title { color: var(--green); }
+
+  /* ROBOT SILHOUETTE */
+  .robot-viz {
+    display: flex; justify-content: center;
+    padding: 30px 0;
+  }
+  svg.bot-svg text { font-family: 'Share Tech Mono', monospace; }
+
+  /* SCREW GUIDE */
+  .screw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+  .screw-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-left: 3px solid var(--yellow);
+  }
+  .screw-spec { font-family: 'Orbitron', monospace; font-size: 12px; color: var(--yellow); margin-bottom: 5px; }
+
+  /* PERFORMANCE METER */
+  .perf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+  .perf-card { background: var(--panel); border: 1px solid var(--border); padding: 16px 18px; }
+  .perf-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .perf-bar-bg { height: 6px; background: #222; border: 1px solid var(--border); margin-bottom: 6px; }
+  .perf-bar-fill { height: 100%; }
+  .perf-val { font-family: 'Orbitron', monospace; font-size: 14px; }
+
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @media(max-width:700px) {
+    header, nav { padding-left: 16px; padding-right: 16px; }
+    .container { padding: 0 16px; }
+    .parts-grid { grid-template-columns: 1fr; }
+    .pros-cons { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-badge">USA Fairyweight 150g Build by team Scliced Dice</div>
+    <h1><span>DICE SCLICER</span> V0.2<br>Horizontal Bar Spinner</h1>
+    <div class="header-sub">// SPARC RULES COMPLIANT · 2.4GHz AFHDS2A · MALENKI NANO HV · HORIZONTAL SPINNER //</div>
+    <div class="header-stats">
+      <div class="stat"><div class="stat-label">Weight Class</div><div class="stat-val">150g</div></div>
+      <div class="stat"><div class="stat-label">Weapon Type</div><div class="stat-val">Horiz. Bar</div></div>
+      <div class="stat"><div class="stat-label">Budget</div><div class="stat-val">$160</div></div>
+      <div class="stat"><div class="stat-label">Est. Build</div><div class="stat-val">~$155</div></div>
+      <div class="stat"><div class="stat-label">Drive</div><div class="stat-val">2WD N20</div></div>
+      <div class="stat"><div class="stat-label">Battery</div><div class="stat-val">2S 300mAh</div></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container" style="display:flex;flex-wrap:wrap;width:100%;padding:0;">
+    <a href="#overview">OVERVIEW</a>
+    <a href="#rules">RULES</a>
+    <a href="#parts">PARTS LIST</a>
+    <a href="#weight">WEIGHT BUDGET</a>
+    <a href="#chassis">CHASSIS</a>
+    <a href="#screws">SCREWS</a>
+    <a href="#wiring">WIRING</a>
+    <a href="#assembly">ASSEMBLY</a>
+    <a href="#exploded">EXPLODED VIEW</a>
+    <a href="#radio">RADIO SETUP</a>
+    <a href="#performance">PERFORMANCE</a>
+    <a href="#tactics">TACTICS</a>
+    <a href="#the team">THE TEAM</a>
+  </div>
+</nav>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <h2>Design Overview</h2>
+    </div>
+    <p>The <strong>Dice sclicer V2.0</strong> is a USA Fairyweight (150g) horizontal bar spinner built around the <strong> open scource Easiest 150g spinner combat robot chassis</strong> from Thingiverse. It is a compact, 2-wheel-drive robot with a brushless-powered horizontal spinning steel bar that sweeps opponents out of the arena or tears into their wheels and chassis panels. The design is invertible — it can drive equally well upside-down because the weapon and wheel geometry allow full upside-down operation with the weapon still clearing the floor.</p>
+
+    <p>The build deliberately uses <strong>AliExpress for commodity components</strong> (weapon ESC, weapon bar material, hardware, foam tape, heat shrink, wire, JST connectors, motor mounts) while sourcing critical precision electronics from established USA combat robotics vendors where quality matters most.</p>
+
+    <div class="alert">
+      <div class="alert-title">⚠ DESIGN PHILOSOPHY</div>
+      Horizontal spinners in the 150g class are extremely effective because they can attack the vulnerable wheels and chassis sides of opponents. The gyroscopic reaction force from a horizontal bar is minimal at this scale, making the bot stable and easy to drive. The Malenki HV running a 2S LiPo on the drive and a dedicated brushless weapon ESC on the BE1806 weapon motor gives excellent weapon performance at the maximum legal voltage for this build.
+    </div>
+
+    <!-- ROBOT GRAPHIC SVG -->
+    <div class="robot-viz">
+      <svg width="520" height="260" viewBox="0 0 520 260" class="bot-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background grid -->
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,32,32,0.1)" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="520" height="260" fill="#111" rx="4"/>
+        <rect width="520" height="260" fill="url(#grid)" rx="4"/>
+
+        <!-- CHASSIS BODY -->
+        <rect x="145" y="80" width="230" height="130" rx="8" fill="#1E1E1E" stroke="#FF2020" stroke-width="2"/>
+        <!-- Internal chassis detail -->
+        <rect x="160" y="95" width="200" height="100" rx="4" fill="#141414" stroke="#333" stroke-width="1"/>
+        <!-- Mounting holes visual -->
+        <circle cx="175" cy="110" r="4" fill="none" stroke="#555" stroke-width="1.5"/>
+        <circle cx="345" cy="110" r="4" fill="none" stroke="#555" stroke-width="1.5"/>
+        <circle cx="175" cy="175" r="4" fill="none" stroke="#555" stroke-width="1.5"/>
+        <circle cx="345" cy="175" r="4" fill="none" stroke="#555" stroke-width="1.5"/>
+
+        <!-- MALENKI HV PCB -->
+        <rect x="215" y="105" width="90" height="55" rx="3" fill="#0A2A0A" stroke="#00FF88" stroke-width="1.5"/>
+        <text x="260" y="128" fill="#00FF88" font-size="8" text-anchor="middle" font-family="Share Tech Mono,monospace">MALENKI</text>
+        <text x="260" y="140" fill="#00FF88" font-size="7" text-anchor="middle" font-family="Share Tech Mono,monospace">NANO HV</text>
+        <text x="260" y="153" fill="#00FF88" font-size="7" text-anchor="middle" font-family="Share Tech Mono,monospace">2S-4S · 3A</text>
+
+        <!-- BATTERY -->
+        <rect x="215" y="168" width="90" height="28" rx="3" fill="#1A1A2E" stroke="#0080FF" stroke-width="1.5"/>
+        <text x="260" y="186" fill="#0080FF" font-size="8" text-anchor="middle" font-family="Share Tech Mono,monospace">300mAh 2S</text>
+
+        <!-- LEFT WHEEL -->
+        <ellipse cx="145" cy="175" rx="12" ry="28" fill="#222" stroke="#FF6B00" stroke-width="2"/>
+        <text x="145" y="179" fill="#FF6B00" font-size="7" text-anchor="middle" font-family="Share Tech Mono,monospace">N20</text>
+        <!-- RIGHT WHEEL -->
+        <ellipse cx="375" cy="175" rx="12" ry="28" fill="#222" stroke="#FF6B00" stroke-width="2"/>
+        <text x="375" y="179" fill="#FF6B00" font-size="7" text-anchor="middle" font-family="Share Tech Mono,monospace">N20</text>
+
+        <!-- WEAPON MOTOR (front center) -->
+        <circle cx="260" cy="82" r="14" fill="#1A0A00" stroke="#FF2020" stroke-width="2"/>
+        <text x="260" y="78" fill="#FF2020" font-size="6" text-anchor="middle" font-family="Share Tech Mono,monospace">BE1806</text>
+        <text x="260" y="88" fill="#FF2020" font-size="6" text-anchor="middle" font-family="Share Tech Mono,monospace">2300KV</text>
+
+        <!-- SPINNING BAR -->
+        <rect x="50" y="74" width="420" height="16" rx="4" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-dasharray="8,4"/>
+        <rect x="50" y="74" width="420" height="16" rx="4" fill="rgba(255,214,0,0.08)"/>
+        <!-- Bar center hub -->
+        <circle cx="260" cy="82" r="6" fill="#FFD600" opacity="0.8"/>
+        <!-- Rotation arrows -->
+        <path d="M 50 68 Q 45 82 50 95" fill="none" stroke="#FFD600" stroke-width="2" stroke-dasharray="4,2"/>
+        <path d="M 470 68 Q 475 82 470 95" fill="none" stroke="#FFD600" stroke-width="2" stroke-dasharray="4,2"/>
+        <!-- Bar tips -->
+        <rect x="48" y="72" width="18" height="20" rx="2" fill="#FFD600" opacity="0.9"/>
+        <rect x="454" y="72" width="18" height="20" rx="2" fill="#FFD600" opacity="0.9"/>
+
+        <!-- SWITCH indicator -->
+        <rect x="360" y="93" width="22" height="12" rx="2" fill="#222" stroke="#FF6B00" stroke-width="1"/>
+        <text x="371" y="103" fill="#FF6B00" font-size="6" text-anchor="middle" font-family="Share Tech Mono,monospace">SW</text>
+
+        <!-- LABELS -->
+        <text x="260" y="22" fill="#FF2020" font-size="14" text-anchor="middle" font-family="Orbitron,monospace" font-weight="700">GYRATOR MK2</text>
+        <text x="260" y="36" fill="#777" font-size="9" text-anchor="middle" font-family="Share Tech Mono,monospace">TOP VIEW — 150G USA FAIRYWEIGHT</text>
+        <!-- dimension arrows -->
+        <line x1="145" y1="230" x2="375" y2="230" stroke="#333" stroke-width="1"/>
+        <text x="260" y="244" fill="#555" font-size="9" text-anchor="middle" font-family="Share Tech Mono,monospace">~90mm wide</text>
+        <line x1="390" y1="80" x2="390" y2="210" stroke="#333" stroke-width="1"/>
+        <text x="430" y="148" fill="#555" font-size="9" text-anchor="middle" font-family="Share Tech Mono,monospace">~75mm</text>
+
+        <!-- Bar dimension -->
+        <text x="260" y="62" fill="#FFD600" font-size="9" text-anchor="middle" font-family="Share Tech Mono,monospace">STEEL BAR ~400mm SWEEP</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <h2>USA Fairyweight Rules Compliance</h2>
+    </div>
+    <p>This build follows <strong>SPARC Ruleset</strong> (the dominant USA fairyweight standard used at OSCR, Motorama, and most regional events). Key rules this build satisfies:</p>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✓ COMPLIANT</h4>
+        <ul>
+          <li>Maximum weight: 150g (roller class)</li>
+          <li>2.4GHz spread-spectrum radio (AFHDS2A) — legal per SPARC §3.4.1</li>
+          <li>Manual power disconnect (XT30 + JST switch) — SPARC §3.4.3 (&lt;60 sec)</li>
+          <li>Failsafe enabled — Malenki HV auto-failsafe cuts all motors on signal loss</li>
+          <li>Weapon deactivatable by remote (weapon channel on Malenki HV)</li>
+          <li>Battery max 14.8V (4S) — running 2S (7.4V) well under limit</li>
+          <li>No liquid-acid batteries; LiPo only</li>
+          <li>No externally detachable weapons</li>
+          <li>Weapon lock required for transport — add foam/zip tie to bar</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>⚠ MUST VERIFY AT EVENT</h4>
+        <ul>
+          <li>Some venues require ≤4" cube size limit (UK rules) — check local rules</li>
+          <li>Some events require arena-safe test of weapon spin-up before competing</li>
+          <li>Sharp weapon edges need protective cover outside arena</li>
+          <li>Radio failsafe test done by inspector at event</li>
+          <li>Weight must be confirmed at event scales (accurate to 1g)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTS LIST -->
+<section id="parts">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <h2>Complete Parts List</h2>
+    </div>
+    <p><span style="color:#FF6600;font-weight:700;">■ Orange border</span> = AliExpress &nbsp;|&nbsp; <span style="color:#00AAFF;font-weight:700;">■ Blue border</span> = Specialty vendor (required)</p>
+
+    <h3>🔵 Specialty / Non-AliExpress Parts</h3>
+    <div class="parts-grid">
+
+      <div class="part-card non-ali">
+        <div class="part-weight">2.3g</div>
+        <div class="part-name">Malenki Nano HV ESC + Receiver</div>
+        <span class="part-source spec">TURNABOT / ITGRESA</span>
+        <div class="part-detail">Triple brushed ESC + integrated AFHDS2A receiver. 2S–4S (7.4–14.8V). 3.5A per channel. 32×19×2.5mm. Controls both drive motors and provides PWM signal to weapon ESC. Includes failsafe, invert mode, and telemetry.</div>
+        <div class="part-price">~$30</div>
+        <a class="part-link" href="https://itgresa.com/product/malenki-nano-dual-esc-hv/">itgresa.com/product/malenki-nano-dual-esc-hv/</a>
+        <a class="part-link" href="https://turnabot.com/products/mni-hv">turnabot.com/products/mni-hv</a>
+      </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">~25g each (×2 = 50g)</div>
+        <div class="part-name">N20 Gearmotor 6V 1000RPM (×2)</div>
+        <span class="part-source spec">FINGERTECH / ITGRESA</span>
+        <div class="part-detail">FingerTech N20 Mini Spark 12mm gearmotors, 30:1 ratio, 6V, ~1000 RPM. GM12 standard gearbox. 2mm shaft. 2.4A stall @ 7.4V. All-metal gears. Combat-proven. Custom steel faceplate for stronger mounting threads. On 2S LiPo provides excellent speed for a 90mm-wide fairy.</div>
+        <div class="part-price">~$14 each / ~$28 pair</div>
+        <a class="part-link" href="https://www.fingertechrobotics.com/proddetail.php?prod=N20-Mini-Spark">fingertechrobotics.com — N20 Mini Spark</a>
+        <a class="part-link" href="https://itgresa.com/combat-robotics-motors/">itgresa.com/combat-robotics-motors/</a>
+      </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">~18g each</div>
+        <div class="part-name">Pololu 40×7mm Wheels (×2) + Hubs</div>
+        <span class="part-source spec">POLOLU / FINGERTECH</span>
+        <div class="part-detail">Pololu 40×7mm wheels are the standard fairyweight wheel. Lightweight, grippy rubber tread, 4mm bore (fits 2mm shaft with hub adapter). FingerTech Snap Hubs or Pololu extended hubs fit GM12/N20 shafts directly. Do not use AliExpress wheels — they're often overweight or wrong bore.</div>
+        <div class="part-price">~$7 pair + ~$4 hubs = ~$11</div>
+        <a class="part-link" href="https://www.pololu.com/product/1454">pololu.com — 40×7mm Wheel #1454</a>
+        <a class="part-link" href="https://www.fingertechrobotics.com/proddetail.php?prod=ft-snap-hub-3mm">fingertechrobotics.com — Snap Hubs</a>
+      </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">~25g</div>
+        <div class="part-name">2S 300mAh LiPo Battery (×2 recommended)</div>
+        <span class="part-source spec">TATTU / TURNIGY / ITGRESA</span>
+        <div class="part-detail">Turnigy Nano-Tech 300mAh 2S 35C LiPo or Tattu 300mAh 2S. JST-PH 2.0 connector. Compact enough to fit inside a 90mm fairyweight chassis. 2S (7.4V nominal) powers the Malenki HV within spec. Buy two — swap between matches. Dimensions ~55×28×8mm, 18–22g. Under SPARC 24V limit. No liquid electrolyte.</div>
+        <div class="part-price">~$9 each / ~$18 for two</div>
+        <a class="part-link" href="https://itgresa.com/product-category/batteries/">itgresa.com — batteries</a>
+        <a class="part-link" href="https://www.getfpv.com/">getfpv.com — Turnigy Nano-Tech 300mAh 2S</a>
+      </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">~1g</div>
+        <div class="part-name">FingerTech Power Switch + XT30 Connector</div>
+        <span class="part-source spec">FINGERTECH</span>
+        <div class="part-detail">FingerTech "Viper" style power switch — robust SPST rocker accessible from outside. Rated for robot combat currents. Mounts flush on chassis side. Allows full power disconnect in &lt;60 seconds as required by SPARC. Pair with XT30 or JST connector for battery side. The switch is the legally required "accessible power disconnect."</div>
+        <div class="part-price">~$6</div>
+        <a class="part-link" href="https://www.fingertechrobotics.com/proddetail.php?prod=ft-switch">fingertechrobotics.com — Power Switch</a>
+      </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">~5g</div>
+        <div class="part-name">FlySky FS-i6 Transmitter</div>
+        <span class="part-source spec">FLYSKY / ITGRESA</span>
+        <div class="part-detail">6-channel 2.4GHz AFHDS2A transmitter. Compatible with Malenki HV's built-in receiver. 4096-step resolution sticks. LCD programming display. Spread-spectrum technology required by SPARC §3.4.1. Set to AFHDS2A mode (NOT old AFHDS). One transmitter covers all your fairyweights. This is a one-time purchase.</div>
+        <div class="part-price">~$35</div>
+        <a class="part-link" href="https://itgresa.com/product/flysky-fs-i6-transmitter-2-4ghz-6-channel/">itgresa.com — FlySky FS-i6</a>
+      </div>
+
+    </div>
+
+    <h3>🟠 AliExpress Parts</h3>
+    <div class="parts-grid">
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~18g</div>
+        <div class="part-name">BE1806 2300KV Brushless Motor (Weapon)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Standard outrunner brushless weapon motor used in nearly every 150g spinner. 18mm can diameter. 2mm shaft. M2 mounting holes 9mm apart. 2–3S compatible. Direct-drive the bar weapon. Buy two (one spare). Look for "SUNNYSKY 1806" or "GARTT 1806 2300KV" listings.</div>
+        <div class="part-price">~$6–9</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-1806-2300kv-brushless-motor.html">aliexpress.com — search "1806 2300kv brushless motor"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~6g</div>
+        <div class="part-name">10A BLHeli Brushless ESC (Weapon)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Small 10A BLHeli or SimonK brushless ESC for weapon motor. Look for "10A ESC BLHeli" — usually drone-specific miniature ESC. Controlled via PWM signal from Malenki HV's weapon PWM output. Set startup mode to "normal" (not soft). 2S compatible. Order 2–3 since AliExpress QC varies.</div>
+        <div class="part-price">~$4–6</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-10a-blheli-esc-brushless-mini.html">aliexpress.com — search "10A BLHeli mini brushless ESC"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~10–15g</div>
+        <div class="part-name">Steel Bar / Weapon Blank (S7 or 1075 Steel)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">A 3mm thick × 12mm wide × ~80mm long flat steel bar, or custom order. Search "high carbon steel flat bar 3mm." Drill a 2mm center hole for motor shaft press fit, balance, then harden. Alternatively use SendCutSend.com (not AliExpress) to cut from S7 tool steel — this gives far better results. Budget for AliExpress mild steel bar here as a starter.</div>
+        <div class="part-price">~$3–5</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-flat-steel-bar-3mm.html">aliexpress.com — "flat steel bar 3mm strip"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;1g</div>
+        <div class="part-name">JST-PH 2.0 Connector Pairs (×5 pack)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">JST-PH 2.0mm male/female connector pairs for battery lead connections. Buy a 10-pack. Used for battery-to-Malenki connection. Crimp or solder type. These are the standard micro LiPo connector size for fairyweight batteries.</div>
+        <div class="part-price">~$3</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-jst-ph-2.0-connector.html">aliexpress.com — "JST PH 2.0 connector pair"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;5g total</div>
+        <div class="part-name">22AWG Silicone Wire (Red + Black, 1m each)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Flexible 22AWG silicone wire for power leads. Silicone insulation is heat-resistant and won't crack during combat. Red for positive, black for negative. 1 meter of each is sufficient. This wire runs from battery → switch → Malenki HV, and from Malenki HV → drive motors + weapon ESC.</div>
+        <div class="part-price">~$3</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-22awg-silicone-wire.html">aliexpress.com — "22AWG silicone wire"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;2g</div>
+        <div class="part-name">M2 Screws Assortment (Stainless, various lengths)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">M2 stainless steel button-head or socket-head cap screws: M2×6, M2×8, M2×10, M2×12. Used to mount motors to chassis, ESC to chassis, weapon motor to motor mount plate. Buy a 200-piece assortment. Also include M2 hex nuts and M2 nylon lock nuts. Nyloc nuts are required for weapon hardware so it doesn't vibrate loose.</div>
+        <div class="part-price">~$4</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-m2-screw-assortment-stainless.html">aliexpress.com — "M2 screw assortment stainless steel"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;3g</div>
+        <div class="part-name">Heat Shrink Tubing Assortment</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Assorted 2:1 heat shrink in 2mm, 3mm, 4mm, 6mm diameters. Used to insulate and protect all solder joints. Especially important around the Malenki HV solder pads and weapon motor lead connections. Also wrap exposed copper on weapon ESC terminals.</div>
+        <div class="part-price">~$2</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-heat-shrink-tubing-assortment.html">aliexpress.com — "heat shrink tubing assortment"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;1g</div>
+        <div class="part-name">Double-Sided Foam Tape (3M type)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Thin double-sided foam tape (1mm thick) for mounting the Malenki HV PCB and weapon ESC to the chassis floor. Provides vibration damping critical for electronics longevity in a spinner. 20mm width, 1m long. This is your cheap vibration isolation solution.</div>
+        <div class="part-price">~$2</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-double-sided-foam-tape-1mm.html">aliexpress.com — "double sided foam tape 1mm"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;2g</div>
+        <div class="part-name">5mm ID 10mm OD Flanged Bearing (×2) + 2mm Shaft</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">MF105ZZ miniature flanged bearings (5×10×4mm) if your chassis design supports bearing-mounted weapon shaft. Also buy a 2mm diameter stainless steel shaft rod (100mm) for weapon axle if using a two-bearing horizontal bar setup instead of direct motor mount. Optional but improves weapon retention.</div>
+        <div class="part-price">~$3</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-MF105ZZ-miniature-bearing.html">aliexpress.com — "MF105ZZ flanged bearing"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~120–130g (printed)</div>
+        <div class="part-name">Chassis 3D Print (PLA+ or PETG filament)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">If you don't have a printer, AliExpress has cheap 3D print services, or use a local Makespace. The Gyrator V2 chassis STL is free on Thingiverse. Print in PLA+ or PETG at 4+ walls, 50%+ infill. Approximate filament cost: ~200g spool section. Color doesn't matter for combat, but bright colors help judges track your bot.</div>
+        <div class="part-price">~$5 filament cost</div>
+        <a class="part-link" href="https://www.thingiverse.com/search?q=gyrator+fairyweight">thingiverse.com — search "Gyrator V2 fairyweight"</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="weight">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <h2>Budget & Weight Budget</h2>
+    </div>
+
+    <div class="budget-section">
+      <div class="budget-row"><span class="budget-label">Malenki Nano HV ESC</span><span class="budget-val">~$30.00</span></div>
+      <div class="budget-row"><span class="budget-label">N20 Gearmotors (×2)</span><span class="budget-val">~$28.00</span></div>
+      <div class="budget-row"><span class="budget-label">Pololu 40×7mm Wheels + Hubs</span><span class="budget-val">~$11.00</span></div>
+      <div class="budget-row"><span class="budget-label">2S 300mAh LiPo ×2</span><span class="budget-val">~$18.00</span></div>
+      <div class="budget-row"><span class="budget-label">Power Switch (FingerTech)</span><span class="budget-val">~$6.00</span></div>
+      <div class="budget-row"><span class="budget-label">FlySky FS-i6 Transmitter</span><span class="budget-val">~$35.00</span></div>
+      <div class="budget-row"><span class="budget-label">BE1806 2300KV Motor (AliExpress ×2)</span><span class="budget-val">~$14.00</span></div>
+      <div class="budget-row"><span class="budget-label">10A BLHeli Weapon ESC (AliExpress ×2)</span><span class="budget-val">~$8.00</span></div>
+      <div class="budget-row"><span class="budget-label">Steel bar / weapon blank (AliExpress)</span><span class="budget-val">~$4.00</span></div>
+      <div class="budget-row"><span class="budget-label">JST connectors, wire, heat shrink, tape (AliExpress)</span><span class="budget-val">~$10.00</span></div>
+      <div class="budget-row"><span class="budget-label">M2 screw assortment (AliExpress)</span><span class="budget-val">~$4.00</span></div>
+      <div class="budget-row"><span class="budget-label">Bearings + shaft (AliExpress)</span><span class="budget-val">~$3.00</span></div>
+      <div class="budget-row"><span class="budget-label">Chassis filament / print</span><span class="budget-val">~$5.00</span></div>
+      <div class="budget-row"><span class="budget-label" style="color:#fff;font-weight:700;">ESTIMATED TOTAL</span><span class="budget-val budget-total">~$176.00</span></div>
+      <div class="budget-row"><span class="budget-label" style="color:#fff;">REMAINING BUDGET</span><span class="budget-val budget-remaining">~$24.00 (spares/shipping)</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:88%;"></div></div>
+      <p style="font-size:12px;color:#555;margin-top:8px;font-family:'Share Tech Mono',monospace;">88% of $200 budget used. ~$24 buffer for spare motors, extra batteries, or shipping costs.</p>
+    </div>
+
+    <h3>Weight Budget (Target: ≤ 150g)</h3>
+    <table class="weight-table">
+      <thead><tr><th>COMPONENT</th><th>EST. WEIGHT</th><th>NOTES</th></tr></thead>
+      <tbody>
+        <tr><td>3D Printed Chassis (PLA+)</td><td>~40g</td><td>4 walls, 40% infill, Gyrator V2 geometry</td></tr>
+        <tr><td>N20 Motors (×2)</td><td>~14g</td><td>~7g each for N20 Mini Spark</td></tr>
+        <tr><td>Pololu Wheels + Hubs (×2)</td><td>~10g</td><td>~4g wheel + 1g hub each</td></tr>
+        <tr><td>Malenki Nano HV</td><td>~2.3g</td><td>Including heat shrink</td></tr>
+        <tr><td>2S 300mAh LiPo</td><td>~20g</td><td>Single flight battery in bot</td></tr>
+        <tr><td>BE1806 Weapon Motor</td><td>~18g</td><td>Standard 1806 outrunner</td></tr>
+        <tr><td>10A Weapon ESC</td><td>~6g</td><td>Mini BLHeli ESC</td></tr>
+        <tr><td>Steel Weapon Bar</td><td>~20g</td><td>3mm × 12mm × 80mm steel</td></tr>
+        <tr><td>Power Switch</td><td>~3g</td><td>FingerTech switch</td></tr>
+        <tr><td>Wire + Connectors</td><td>~6g</td><td>22AWG silicone, JST-PH, XT30</td></tr>
+        <tr><td>Screws + Hardware</td><td>~6g</td><td>M2 screws × ~20</td></tr>
+        <tr><td>Foam tape + misc</td><td>~1g</td><td></td></tr>
+        <tr class="wt-total"><td>TOTAL</td><td>~146.3g</td><td>~3.7g margin remaining ✓</td></tr>
+      </tbody>
+    </table>
+    <div class="alert tip" style="margin-top:16px;">
+      <div class="alert-title">💡 WEIGHT TIP</div>
+      You have ~3.7g of margin. Use it for titanium weapon bar upgrade (lighter but harder) or a second bearing block for weapon shaft support. Never go over 150g — weigh everything on a 0.1g scale before the event.
+    </div>
+  </div>
+</section>
+
+<!-- CHASSIS -->
+<section id="chassis">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">05</div>
+      <h2>Chassis Files & Design Notes</h2>
+    </div>
+    <h3>Recommended Design: Gyrator V2</h3>
+    <p><strong>Source:</strong> <a href="https://www.thingiverse.com/thing:3707013">Thingiverse — search "Gyrator V2 Fairyweight Horizontal Bar Spinner"</a></p>
+    <p>The Dice sclicer V0.2 is a proven open-source 150g horizontal spinner chassis designed specifically for USA fairyweight/UK antweight rules. Key design features:</p>
+    <ul style="margin-left:20px;margin-bottom:16px;">
+      <li style="padding:4px 0;">Motor mounts sized for N20/GM12 gearboxes, M2 screw retention</li>
+      <li style="padding:4px 0;">Central weapon motor mount with M2 mounting holes at 9mm spacing (fits BE1806)</li>
+      <li style="padding:4px 0;">Side walls angled to deflect weapon impact on approach</li>
+      <li style="padding:4px 0;">Battery tray with rear JST access cutout</li>
+      <li style="padding:4px 0;">Power switch cutout on rear wall</li>
+      <li style="padding:4px 0;">Invertible — same wheel height on top and bottom</li>
+    </ul>
+
+    <h3>Print Settings</h3>
+    <table class="weight-table">
+      <tr><th>SETTING</th><th>VALUE</th><th>REASON</th></tr>
+      <tr><td>Material</td><td>PLA+ or PETG</td><td>Better impact resistance than PLA</td></tr>
+      <tr><td>Layer Height</td><td>0.15–0.20mm</td><td>Detail and strength balance</td></tr>
+      <tr><td>Wall Count</td><td>4–6 perimeters</td><td>Structural strength</td></tr>
+      <tr><td>Infill</td><td>40–60% Gyroid</td><td>Gyroid infill best for impact absorption</td></tr>
+      <tr><td>Top/Bottom Layers</td><td>6+</td><td>Solid top/bottom for rigidity</td></tr>
+      <tr><td>Print Orientation</td><td>Flat (largest face down)</td><td>Maximize layer adhesion on impact surfaces</td></tr>
+    </table>
+
+    <div class="alert" style="margin-top:16px;">
+      <div class="alert-title">⚠ WEAPON BAR FABRICATION</div>
+      The weapon bar is NOT 3D printed. It must be cut from steel. Options: (1) Cut a strip from AliExpress mild steel flat bar, drill 2mm center hole; (2) Order from SendCutSend.com in S7 tool steel for best performance. A 3mm × 12mm × 80mm bar sits below 20g and gives ~400mm sweep diameter on the BE1806 direct drive. Balance the bar by sanding the heavier end until a hung bar stays level.
+    </div>
+  </div>
+</section>
+
+<!-- SCREWS -->
+<section id="screws">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">06</div>
+      <h2>Screw Placement Guide</h2>
+    </div>
+    <p>All hardware is metric M2. Use stainless steel for chassis, nylon-lock (Nyloc) for any weapon-adjacent hardware. Apply threadlocker (Loctite Blue) to drive motor screws.</p>
+
+    <div class="screw-grid">
+      <div class="screw-card">
+        <div class="screw-spec">M2 × 6mm Button Head × 4</div>
+        <strong>Left N20 Motor Mount</strong><br>
+        <p style="font-size:14px;margin-top:6px;">Two screws per motor mount face plate. Thread into motor faceplate threads. Apply Loctite Blue. Motor sits in printed pocket and is face-fastened to chassis wall.</p>
+      </div>
+      <div class="screw-card">
+        <div class="screw-spec">M2 × 6mm Button Head × 4</div>
+        <strong>Right N20 Motor Mount</strong><br>
+        <p style="font-size:14px;margin-top:6px;">Same as left. Mirror installation. Ensure motor shaft points outward through chassis wall toward wheel.</p>
+      </div>
+      <div class="screw-card">
+        <div class="screw-spec">M2 × 8mm Socket Cap × 4</div>
+        <strong>Weapon Motor (BE1806) to Motor Plate</strong><br>
+        <p style="font-size:14px;margin-top:6px;">Four M2 screws through the motor mounting holes into the printed weapon motor mount post at front of chassis. Holes are 9mm apart on BE1806. Loctite Blue.</p>
+      </div>
+      <div class="screw-card">
+        <div class="screw-spec">M2 × 8mm + Nyloc Nut</div>
+        <strong>Weapon Bar to Motor Shaft Hub</strong><br>
+        <p style="font-size:14px;margin-top:6px;">One M2 set-screw or grub screw secures the weapon bar hub to the 2mm motor shaft. If direct-mounting bar, use a drilled hub with M2 set screw perpendicular to shaft. NYLOC only — vibration will strip regular nuts.</p>
+      </div>
+      <div class="screw-card">
+        <div class="screw-spec">M2 × 10mm × 4 (Chassis Assembly)</div>
+        <strong>Top Plate to Main Body</strong><br>
+        <p style="font-size:14px;margin-top:6px;">If chassis is multi-piece (top plate + base), use M2×10 at the four corner posts. These hold the robot together during combat. Use Nyloc nuts. Check before every event.</p>
+      </div>
+      <div class="screw-card">
+        <div class="screw-spec">M2 × 6mm × 2 (Weapon ESC)</div>
+        <strong>Weapon ESC Mount (optional)</strong><br>
+        <p style="font-size:14px;margin-top:6px;">If not using foam tape alone, two M2×6 screws through ESC mounting holes to chassis. Combined with foam tape underlayer for vibration isolation.</p>
+      </div>
+    </div>
+
+    <div class="alert tip" style="margin-top:20px;">
+      <div class="alert-title">💡 NYLOC TIP</div>
+      Any screw within 60mm of the spinning weapon must use Nyloc nuts or threadlocker. Combat vibration loosens hardware extremely fast. During testing, spin weapon to 50% for 10 seconds, then check ALL fasteners by hand.
+    </div>
+  </div>
+</section>
+
+<!-- WIRING -->
+<section id="wiring">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">07</div>
+      <h2>Wiring Diagram</h2>
+    </div>
+
+    <div class="diagram-box wiring-diagram">
+<pre>
+╔══════════════════════════════════════════════════════════════════════╗
+║             GYRATOR MK2 — WIRING SCHEMATIC                          ║
+║             2S LiPo · Malenki Nano HV · BE1806 Direct Drive         ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  2S 300mAh LiPo (7.4V)                                         │
+  │  [RED +]──────────[XT30/JST PH+]                               │
+  │  [BLK -]──────────[XT30/JST PH-]                               │
+  └──────────┬──────────────────────────────────────────────────────┘
+             │
+             ▼
+  ┌──────────────────────┐
+  │  POWER SWITCH (SPST) │  ◄─── Accessible from outside chassis
+  │  OFF ●───────── ON ● │      Required by SPARC rules
+  └──────────┬───────────┘
+             │
+        ─────┴──────────────────────────────────
+        │                                       │
+        ▼                                       ▼
+  ┌─────────────────────────────────┐    ┌─────────────────────────┐
+  │  MALENKI NANO HV (32×19mm)      │    │  10A BLHeli WEAPON ESC  │
+  │                                 │    │                         │
+  │  PWR+ ◄── RED from switch       │    │  BAT+ ◄── RED from bat  │
+  │  PWR- ◄── BLK from battery      │    │  BAT- ◄── BLK from bat  │
+  │                                 │    │                         │
+  │  L+ ──────────►  [L N20 RED]    │    │  SIGNAL ◄── PWM1 pad ───┤
+  │  L- ──────────►  [L N20 BLK]    │    │             on Malenki  │
+  │                                 │    │                         │
+  │  R+ ──────────►  [R N20 RED]    │    │  MOTOR A ─────────────► │
+  │  R- ──────────►  [R N20 BLK]    │    │  MOTOR B ─────────────► ├─►  BE1806
+  │                                 │    │  MOTOR C ─────────────► │    2300KV
+  │  PWM1 ─────────────────────────►│    │                         │    Weapon
+  │  (weapon speed signal)          │    └─────────────────────────┘    Motor
+  │                                 │
+  │  [Built-in AFHDS2A Receiver]    │
+  │   Binds to FlySky FS-i6         │
+  └─────────────────────────────────┘
+
+  NOTES:
+  ─────────────────────────────────────────────────────────────────
+  • Battery powers BOTH the Malenki HV (drive) AND the weapon ESC
+  • Run TWO separate power leads from the battery: one to Malenki,
+    one to weapon ESC. They share the same battery but are isolated.
+  • Malenki HV PWM1 output sends weapon speed signal (1000–2000µs)
+  • Drive motors: L= Left N20, R= Right N20 (check polarity!)
+  • If bot drives backwards when forward commanded, swap L or R leads
+  • Weapon ESC must be programmed to "PWM signal" mode, not OneShot
+  • Total wire from battery: 2× 22AWG approx 80mm each lead
+  • Use heat shrink on ALL solder joints, no exposed copper
+
+  FAILSAFE:
+  ─────────────────────────────────────────────────────────────────
+  • Malenki HV auto-failsafes (all channels off) on signal loss
+  • Weapon ESC will also disarm when PWM signal drops
+  • Test: turn off transmitter mid-run — all motion MUST stop
+</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ASSEMBLY -->
+<section id="assembly">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">08</div>
+      <h2>Assembly Instructions</h2>
+    </div>
+    <p>Follow in order. Do NOT power any electronics until step 8.</p>
+
+    <h3>Step 1 — Print & Inspect Chassis</h3>
+    <p>Print Gyrator V2 STL files at recommended settings. Check all motor pocket fits with your N20 motors — GM12 standard 12mm gearbox should slide in with minimal play. Check weapon motor mount M2 holes align with BE1806 mounting pattern (9mm spacing). Sand any rough surfaces on weapon impact areas.</p>
+
+    <h3>Step 2 — Install N20 Drive Motors</h3>
+    <p>Slide each N20 Mini Spark into its side pocket, faceplate toward chassis wall. Thread two M2×6 button-head screws through the chassis wall and into the faceplate. Apply Loctite Blue. Press Pololu Snap Hub onto each 2mm motor shaft, then press wheel onto hub. Wheel should spin freely without side-to-side wobble.</p>
+
+    <h3>Step 3 — Mount Weapon Motor (BE1806)</h3>
+    <p>Place BE1806 on the front weapon mount post with the shaft pointing forward (away from chassis body). Thread four M2×8 screws through the motor mounting holes. Apply Loctite Blue. Run the three motor phase wires toward the weapon ESC location inside chassis. Use the shortest path — these wires will be near the spinning bar so secure them with a zip tie or foam tape away from the spin plane.</p>
+
+    <h3>Step 4 — Fabricate and Mount Weapon Bar</h3>
+    <p>Drill a 2mm hole precisely in the center of your steel bar. Test balance by hanging on a pin through the center hole — sand the heavy end until level. Mount bar to motor shaft using a 2mm aluminum hub with M2 set screw, or a press-fit with epoxy (less preferred). Tighten set screw with Nyloc. The bar should sit 2–3mm above the floor when the bot is level. Ensure NO contact with chassis walls during full rotation.</p>
+
+    <h3>Step 5 — Install Electronics</h3>
+    <p>Cut a piece of foam tape and stick Malenki Nano HV to the chassis floor, component-side up. Do the same for weapon ESC. Route wires neatly. Keep drive motor wires (from Malenki L/R pads) away from weapon ESC phase wires to prevent interference.</p>
+
+    <h3>Step 6 — Install Power Switch</h3>
+    <p>Press FingerTech power switch into its cutout in the chassis rear wall. It should snap in and be accessible from outside without tools. Solder power leads: battery positive → switch → Malenki PWR+ and weapon ESC BAT+. Solder negative directly from battery to both Malenki PWR- and weapon ESC BAT-.</p>
+
+    <h3>Step 7 — Solder All Connections</h3>
+    <p>Solder in order: (1) Left N20 to Malenki L pads, (2) Right N20 to Malenki R pads, (3) Weapon ESC phase wires to BE1806 (any order — swap two wires if motor runs backward), (4) Weapon ESC PWM signal wire to Malenki PWM1 pad, (5) JST connector to battery leads. Apply heat shrink to ALL solder joints before powering.</p>
+
+    <h3>Step 8 — Bind Radio</h3>
+    <p>Power on FS-i6 transmitter first. Then power on bot with switch. Malenki HV will flash blue rapidly (bind mode). On FS-i6, go to System → RX Bind. Hold bind button on FS-i6, then the Malenki will bind (solid LED). Power cycle bot. Drive motors should now respond to sticks. Set up weapon on Channel 3 or 5 knob for proportional speed control.</p>
+
+    <h3>Step 9 — Test & Verify</h3>
+    <p>FIRST: test drive only (weapon NOT spinning). Verify forward/reverse/turn correct. Then spin weapon at 25%, 50%, full — in a safe enclosed space only. Check all screws with tool after first spin test. Weigh the complete bot on a 0.1g scale. Must be ≤ 150.0g.</p>
+  </div>
+</section>
+
+<!-- EXPLODED VIEW -->
+<section id="exploded">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">09</div>
+      <h2>Exploded Assembly View</h2>
+    </div>
+    <div class="diagram-box exploded">
+<pre>
+╔══════════════════════════════════════════════════════════════════════╗
+║           GYRATOR MK2 — EXPLODED COMPONENT VIEW (ISOMETRIC)        ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+                    ① STEEL WEAPON BAR (~80mm)
+                    ━━━━━━━━━━━●━━━━━━━━━━━━━
+                                │
+                    ② BAR HUB + M2 SET SCREW
+                                │
+                    ③ BE1806 2300KV MOTOR
+                         [○ shaft]
+                            │ 4× M2×8 screws
+                    ④ WEAPON MOTOR MOUNT (integral to chassis)
+                    ─────────────────────────────────────────
+                    ⑤ 3D PRINTED CHASSIS BODY (GYRATOR V2)
+                       ┌──────────────────────────────────┐
+                       │  ┌────────┐  ┌────────────────┐  │
+                       │  │BATTERY │  │  MALENKI HV    │  │
+                       │  │2S 300mAh│  │  ESC+RX PCB   │  │
+                       │  └────────┘  └────────────────┘  │
+                       │  ┌─────────────────────────────┐  │
+                       │  │    10A BLHeli WEAPON ESC    │  │
+                       │  └─────────────────────────────┘  │
+                       │                                   │
+                       │  [SWITCH CUTOUT ← rear]          │
+                       └──────────────────────────────────┘
+                    ─────────────────────────────────────────
+                    ⑥ POWER SWITCH (rear wall, face accessible)
+                    ─────────────────────────────────────────
+                    ⑦ LEFT N20 MOTOR    ⑧ RIGHT N20 MOTOR
+                    [12mm gearbox]       [12mm gearbox]
+                    [2mm shaft →]        [← 2mm shaft]
+                    4× M2×6 screws       4× M2×6 screws
+                    ─────────────────────────────────────────
+                    ⑨ LEFT SNAP HUB     ⑩ RIGHT SNAP HUB
+                    ─────────────────────────────────────────
+                    ⑪ LEFT 40×7mm WHEEL ⑫ RIGHT 40×7mm WHEEL
+                    ─────────────────────────────────────────
+                    ⑬ 2S LiPo BATTERY w/ JST-PH lead
+                       [slots into battery tray from rear]
+                    ─────────────────────────────────────────
+                    ⑭ WIRING HARNESS
+                       22AWG silicone red/black
+                       JST connectors, heat shrink sleeves
+                    ─────────────────────────────────────────
+                    ⑮ M2 SCREW SET (×~20 total)
+                       M2×6 (motor mounts)
+                       M2×8 (weapon motor, chassis)
+                       M2 Nyloc nuts (weapon hardware)
+</pre>
+    </div>
+
+    <div class="alert tip">
+      <div class="alert-title">💡 ASSEMBLY ORDER</div>
+      Always assemble in this order: ⑤chassis → ⑦⑧motors → ⑨⑩hubs → ⑪⑫wheels → ③weapon motor → ①②bar → ⑥switch → ⑤electronics (Malenki, ESC, wiring) → ⑬battery last.
+    </div>
+  </div>
+</section>
+
+<!-- RADIO SETUP -->
+<section id="radio">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">10</div>
+      <h2>Radio Setup — FlySky FS-i6 + Malenki HV</h2>
+    </div>
+    <h3>Protocol: AFHDS2A (NOT AFHDS)</h3>
+    <p>The Malenki HV uses AFHDS2A. The FS-i6 supports both protocols — verify the receiver type is set to <strong>PPM/AFHDS2A</strong> not the older AFHDS. The FS-i6 purchased from ItGresa comes pre-set correctly.</p>
+
+    <h3>Binding Procedure</h3>
+    <p>1. Turn ON FS-i6 transmitter. 2. Power on bot (switch to ON). 3. Malenki HV flashes blue rapidly — this is bind mode on first power-up. 4. On FS-i6: hold OK → System → RX Bind → press OK. Malenki LED goes solid blue = bound. 5. Power cycle the bot — blue LED should be solid on within 2 seconds.</p>
+
+    <h3>Channel Assignments</h3>
+    <table class="weight-table">
+      <tr><th>CHANNEL</th><th>FUNCTION</th><th>FS-i6 CONTROL</th></tr>
+      <tr><td>CH1</td><td>Steering (turn)</td><td>Right stick — left/right</td></tr>
+      <tr><td>CH2</td><td>Throttle (drive fwd/rev)</td><td>Right stick — up/down</td></tr>
+      <tr><td>CH5 (knob)</td><td>Weapon speed</td><td>Left knob (VrA)</td></tr>
+      <tr><td>CH5 (switch)</td><td>Weapon on/off</td><td>SwA (3-position)</td></tr>
+      <tr><td>—</td><td>Invert mode toggle</td><td>SwB (2-position)</td></tr>
+    </table>
+
+    <h3>Critical FS-i6 Settings</h3>
+    <p><strong>Steering Mix:</strong> Menu → Functions → Steering Mix → set to 100%. This lets the Malenki's internal mixing work correctly for tank-drive robots.</p>
+    <p><strong>Failsafe:</strong> Menu → Functions → Failsafe → set ALL channels to HOLD OFF (zero throttle, zero weapon). Test by turning off TX mid-drive.</p>
+    <p><strong>Dual Rate:</strong> If turning is too aggressive, reduce CH1 dual rate to 60–70%.</p>
+    <p><strong>Invert Mode on Malenki:</strong> Enter config by powering bot 5 seconds before TX, then send Hi-Low pulses on CH5. Enables flipping CH1 polarity on a switch — crucial when bot is upside down.</p>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="performance">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">11</div>
+      <h2>Performance Analysis</h2>
+    </div>
+
+    <div class="perf-grid">
+      <div class="perf-card">
+        <div class="perf-label">Weapon Power</div>
+        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width:80%;background:linear-gradient(90deg,#FF2020,#FF6B00);"></div></div>
+        <div class="perf-val" style="color:#FF2020;">8 / 10</div>
+        <p style="font-size:13px;margin-top:6px;">BE1806 on 2S = ~60,000 RPM no-load; bar tip speed ~40–50 mph. Highly effective at this weight class.</p>
+      </div>
+      <div class="perf-card">
+        <div class="perf-label">Drive Speed</div>
+        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width:65%;background:linear-gradient(90deg,#00AAFF,#00FF88);"></div></div>
+        <div class="perf-val" style="color:#00AAFF;">6.5 / 10</div>
+        <p style="font-size:13px;margin-top:6px;">N20 30:1 on 2S = ~1000 RPM → ~0.6 m/s on 40mm wheels. Adequate for a spinner — you don't need to outrun opponents, just point and engage.</p>
+      </div>
+      <div class="perf-card">
+        <div class="perf-label">Durability</div>
+        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width:55%;background:linear-gradient(90deg,#FFD600,#FF6B00);"></div></div>
+        <div class="perf-val" style="color:#FFD600;">5.5 / 10</div>
+        <p style="font-size:13px;margin-top:6px;">PLA+ chassis is decent but NOT ideal. Upgrade to PETG or carbon fiber fill for competition. Weapon bar may deform on hard hits — have a spare.</p>
+      </div>
+      <div class="perf-card">
+        <div class="perf-label">Agility / Control</div>
+        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width:70%;background:linear-gradient(90deg,#00FF88,#00AAFF);"></div></div>
+        <div class="perf-val" style="color:#00FF88;">7 / 10</div>
+        <p style="font-size:13px;margin-top:6px;">Malenki HV center-braking gives precise stopping and turning. 2WD tank-drive is very intuitive. Invertible means no self-righting needed.</p>
+      </div>
+      <div class="perf-card">
+        <div class="perf-label">Gyroscopic Stability</div>
+        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width:82%;background:linear-gradient(90deg,#00FF88,#FFD600);"></div></div>
+        <div class="perf-val" style="color:#00FF88;">8.2 / 10</div>
+        <p style="font-size:13px;margin-top:6px;">Horizontal spinner = near-zero gyro lift. Unlike vertical spinners, the bot stays planted when turning. No instability penalty.</p>
+      </div>
+      <div class="perf-card">
+        <div class="perf-label">Budget Value</div>
+        <div class="perf-bar-bg"><div class="perf-bar-fill" style="width:88%;background:linear-gradient(90deg,#FFD600,#00FF88);"></div></div>
+        <div class="perf-val" style="color:#FFD600;">9 / 10</div>
+        <p style="font-size:13px;margin-top:6px;">At ~$176 this build is exceptional value. Most competitive fairy kits cost $300–$500 fully built. You're building a competitive machine for a fraction.</p>
+      </div>
+    </div>
+
+    <h3>Why This Build Performs Well</h3>
+    <p>The <strong>horizontal bar spinner</strong> at 150g is disproportionately effective because at this scale, the Square-Cube Law works in your favor — small structures can handle proportionally higher stresses. The BE1806 outrunner spinning a balanced steel bar stores meaningful kinetic energy and releases it in devastating impulses on contact. Horizontal orientation means the bar attacks opponent wheels and side panels — the weakest points of most fairy designs which are built to defend against vertical weapons.</p>
+    <p>The <strong>Malenki Nano HV</strong>'s center braking gives exceptional driving precision — you can stop instantly and redirect, which is critical in the tiny 3×3 foot arenas typical of fairy events. The N20 drive motors on 2S provide enough speed to chase down opponents but not so much speed you overshoot.</p>
+    <p>The biggest weakness is the <strong>PLA+ chassis</strong>. Against another horizontal spinner, the chassis will eventually crack. Budget for a second printed chassis (filament only) and learn to repair quickly between matches.</p>
+  </div>
+</section>
+
+<!-- PROS CONS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">11b</div>
+      <h2>Complete Pros &amp; Cons</h2>
+    </div>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✓ PROS</h4>
+        <ul>
+          <li>Under $200 — full competition-ready build</li>
+          <li>Malenki HV is the gold standard for 150g ESC/RX</li>
+          <li>BE1806 is proven in hundreds of fairy spinners worldwide</li>
+          <li>Gyrator V2 chassis is battle-tested, free CAD</li>
+          <li>Horizontal spinner attacks wheels — very effective meta</li>
+          <li>Invertible — no self-righting mechanism needed, saves weight</li>
+          <li>Zero gyroscopic instability vs vertical spinners</li>
+          <li>N20 Mini Spark motors are rated for combat, metal gears</li>
+          <li>Malenki HV supports 2S–4S — room to upgrade battery later</li>
+          <li>2S battery is lightweight and widely available</li>
+          <li>FS-i6 transmitter works for ALL your future bots</li>
+          <li>Open-source chassis — free to modify and improve</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>✗ CONS</h4>
+        <ul>
+          <li>PLA+ chassis cracks under sustained weapon hits</li>
+          <li>Steel bar (mild steel) will deform — S7 tool steel is better</li>
+          <li>AliExpress BLHeli ESC quality is inconsistent — order 2–3</li>
+          <li>2S limits weapon RPM vs 3S/4S builds (Malenki HV supports 4S drive on future build)</li>
+          <li>N20 motors are lighter than Silver Sparks but less torque</li>
+          <li>Bar weapon has limited "bite" — thin wedges can avoid contact</li>
+          <li>No armor — chassis walls rely entirely on plastic</li>
+          <li>Horizontal spinners can get stuck on arena walls if bar touches</li>
+          <li>AliExpress shipping time can be 2–4 weeks — plan ahead</li>
+          <li>Budget doesn't include LiPo charger (buy separately if needed)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TACTICS -->
+<section id="tactics">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">12</div>
+      <h2>Combat Tactics</h2>
+    </div>
+    <p>The horizontal bar spinner rewards <strong>patience and precision</strong> over aggression. Here are your primary tactical approaches:</p>
+
+    <div class="tactic-card">
+      <div class="tactic-title">⚡ TACTIC 1: THE WHEEL HUNT</div>
+      <p>The most effective tactic in fairy. Your bar sweeps at wheel height of most opponents. Drive parallel to your opponent's side, let the spinning bar contact their exposed wheel. A single hit will often rip the wheel off, immobilizing them. Stay at a slight angle — don't charge head-on, approach from the side. This is why horizontal spinners eat wedges — the wedge's wheels are exposed on approach.</p>
+    </div>
+
+    <div class="tactic-card">
+      <div class="tactic-title">🔄 TACTIC 2: SPIN-UP FIRST, ENGAGE SECOND</div>
+      <p>Start every match by spinning the weapon to full speed BEFORE engaging. The weapon takes ~2–3 seconds to reach full RPM. Use those seconds to position — drive around the perimeter at an angle. Never charge in with a stopped weapon. Once at full spin, you're dangerous. Until then you're just a wedge.</p>
+    </div>
+
+    <div class="tactic-card">
+      <div class="tactic-title">↩️ TACTIC 3: GLANCING BLOW + RETREAT</div>
+      <p>Don't hold contact. Hit and back up. Each contact transfers energy from your spinning bar to the opponent — but also slows your bar. After each hit, back off for 1–2 seconds to let the bar re-spin to full speed, then re-engage. Chain hits are far more effective than sustained contact, which just grinds without energy transfer.</p>
+    </div>
+
+    <div class="tactic-card">
+      <div class="tactic-title">🔃 TACTIC 4: INVERT AND CONTINUE</div>
+      <p>If you get flipped, use your Malenki HV's invert mode switch to reverse steering, then continue fighting. The bar height changes slightly when inverted but still clears the floor and can engage. Don't panic when flipped — you're still armed and dangerous. Some drivers run better inverted!</p>
+    </div>
+
+    <div class="tactic-card">
+      <div class="tactic-title">🛡️ TACTIC 5: WEDGE COUNTER</div>
+      <p>Against low wedges, angle your approach at 45 degrees so the bar tip impacts the wedge's far wheel rather than riding up the wedge slope. If you hit a wedge straight-on, your bar rides up the slope and misses. At angle, one bar tip reaches around the wedge to the wheel. This is the signature "horizontal spinner vs wedge" kill shot.</p>
+    </div>
+
+    <div class="tactic-card">
+      <div class="tactic-title">⚠️ TACTIC 6: AVOID VERTICAL SPINNERS HEAD-ON</div>
+      <p>Vertical spinners are your worst matchup if you engage head-on — their disc will hit your bar and launch you. Instead approach a vertical spinner from the side or rear while they're still spinning up, targeting their drive wheels. If you must engage head-on, let them hit your weapon bar — bar-on-bar collisions often shatter or disable vert spinners at this weight class.</p>
+    </div>
+
+    <div class="alert danger" style="margin-top:24px;">
+      <div class="alert-title">⚠ SAFETY REMINDER</div>
+      NEVER spin up the weapon outside a safe test box or the competition arena. A 150g bot with a spinning steel bar can injure fingers and damage property. Always keep fingers clear of the spin plane. Use the weapon lock (foam wedge through bar) during transport and pit time. Spin down and verify weapon is stopped before picking up the bot.
+    </div>
+  </div>
+</section>
+
+<!-- The Team -->
+<section id="Team">
+  <div class="photo">
+    <div class="people">
+      <div class="section-number">13</div>
+      <h2>THE TEAM BEHIND IT ALL</h2>
+    </div>
+<h1>TEAM SCLICED DICE</h1>
+    <div class="parts-grid">
+      
+        <div class="part-detail">-</div>
+        <div class="part-detail">-</div>
+              </div>
+
+<div class="part-card non-ali">
+        <div class="part-weight">1</div>
+                <div class="part-name">Meet the team members:</div>
+<div class="part-price">~$100</div>
+              </div>
+  
+      <div class="part-card non-ali">
+        <div class="part-weight">1</div>
+                <div class="part-name"></div>
+        <span class="part-source spec">Team Captian</span>
+        <h2>Archer Bruhn</h2>
+        <div class="part-detail">Archer Bruhn is the founder, captian and lead designer or Team Scliced dice. he is currently on the bingham high school mountain-biking team</div>
+        <div class="part-price">~$100</div>
+              </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">2</div>
+        <span class="part-source spec">Technical Director</span>
+        <h2>Zack Child</h2>
+        <div class="part-detail">Zack Child is the technical director of Team Scliced Dice, if someone needs to troubleshoot or has a tech problem, zack can fix it.</div>
+        <div class="part-price">~$50</div>
+              </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">3</div>
+        <span class="part-source spec">Metalsmith</span>
+        <h2>Zack Child</h2>
+        <div class="part-detail">Eli christensen is a whiz with metal, he currently makes all of Team Scliced Dice's aurmor and weapons for the bots.</div>
+        <div class="part-price">~$0</div>
+              </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">~1g</div>
+        <div class="part-name">FingerTech Power Switch + XT30 Connector</div>
+        <span class="part-source spec">FINGERTECH</span>
+        <div class="part-detail">FingerTech "Viper" style power switch — robust SPST rocker accessible from outside. Rated for robot combat currents. Mounts flush on chassis side. Allows full power disconnect in &lt;60 seconds as required by SPARC. Pair with XT30 or JST connector for battery side. The switch is the legally required "accessible power disconnect."</div>
+        <div class="part-price">~$6</div>
+        <a class="part-link" href="https://www.fingertechrobotics.com/proddetail.php?prod=ft-switch">fingertechrobotics.com — Power Switch</a>
+      </div>
+
+      <div class="part-card non-ali">
+        <div class="part-weight">~5g</div>
+        <div class="part-name">FlySky FS-i6 Transmitter</div>
+        <span class="part-source spec">FLYSKY / ITGRESA</span>
+        <div class="part-detail">6-channel 2.4GHz AFHDS2A transmitter. Compatible with Malenki HV's built-in receiver. 4096-step resolution sticks. LCD programming display. Spread-spectrum technology required by SPARC §3.4.1. Set to AFHDS2A mode (NOT old AFHDS). One transmitter covers all your fairyweights. This is a one-time purchase.</div>
+        <div class="part-price">~$35</div>
+        <a class="part-link" href="https://itgresa.com/product/flysky-fs-i6-transmitter-2-4ghz-6-channel/">itgresa.com — FlySky FS-i6</a>
+      </div>
+
+    </div>
+
+    <h3>🟠 AliExpress Parts</h3>
+    <div class="parts-grid">
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~18g</div>
+        <div class="part-name">BE1806 2300KV Brushless Motor (Weapon)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Standard outrunner brushless weapon motor used in nearly every 150g spinner. 18mm can diameter. 2mm shaft. M2 mounting holes 9mm apart. 2–3S compatible. Direct-drive the bar weapon. Buy two (one spare). Look for "SUNNYSKY 1806" or "GARTT 1806 2300KV" listings.</div>
+        <div class="part-price">~$6–9</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-1806-2300kv-brushless-motor.html">aliexpress.com — search "1806 2300kv brushless motor"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~6g</div>
+        <div class="part-name">10A BLHeli Brushless ESC (Weapon)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Small 10A BLHeli or SimonK brushless ESC for weapon motor. Look for "10A ESC BLHeli" — usually drone-specific miniature ESC. Controlled via PWM signal from Malenki HV's weapon PWM output. Set startup mode to "normal" (not soft). 2S compatible. Order 2–3 since AliExpress QC varies.</div>
+        <div class="part-price">~$4–6</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-10a-blheli-esc-brushless-mini.html">aliexpress.com — search "10A BLHeli mini brushless ESC"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~10–15g</div>
+        <div class="part-name">Steel Bar / Weapon Blank (S7 or 1075 Steel)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">A 3mm thick × 12mm wide × ~80mm long flat steel bar, or custom order. Search "high carbon steel flat bar 3mm." Drill a 2mm center hole for motor shaft press fit, balance, then harden. Alternatively use SendCutSend.com (not AliExpress) to cut from S7 tool steel — this gives far better results. Budget for AliExpress mild steel bar here as a starter.</div>
+        <div class="part-price">~$3–5</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-flat-steel-bar-3mm.html">aliexpress.com — "flat steel bar 3mm strip"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;1g</div>
+        <div class="part-name">JST-PH 2.0 Connector Pairs (×5 pack)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">JST-PH 2.0mm male/female connector pairs for battery lead connections. Buy a 10-pack. Used for battery-to-Malenki connection. Crimp or solder type. These are the standard micro LiPo connector size for fairyweight batteries.</div>
+        <div class="part-price">~$3</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-jst-ph-2.0-connector.html">aliexpress.com — "JST PH 2.0 connector pair"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;5g total</div>
+        <div class="part-name">22AWG Silicone Wire (Red + Black, 1m each)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Flexible 22AWG silicone wire for power leads. Silicone insulation is heat-resistant and won't crack during combat. Red for positive, black for negative. 1 meter of each is sufficient. This wire runs from battery → switch → Malenki HV, and from Malenki HV → drive motors + weapon ESC.</div>
+        <div class="part-price">~$3</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-22awg-silicone-wire.html">aliexpress.com — "22AWG silicone wire"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;2g</div>
+        <div class="part-name">M2 Screws Assortment (Stainless, various lengths)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">M2 stainless steel button-head or socket-head cap screws: M2×6, M2×8, M2×10, M2×12. Used to mount motors to chassis, ESC to chassis, weapon motor to motor mount plate. Buy a 200-piece assortment. Also include M2 hex nuts and M2 nylon lock nuts. Nyloc nuts are required for weapon hardware so it doesn't vibrate loose.</div>
+        <div class="part-price">~$4</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-m2-screw-assortment-stainless.html">aliexpress.com — "M2 screw assortment stainless steel"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;3g</div>
+        <div class="part-name">Heat Shrink Tubing Assortment</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Assorted 2:1 heat shrink in 2mm, 3mm, 4mm, 6mm diameters. Used to insulate and protect all solder joints. Especially important around the Malenki HV solder pads and weapon motor lead connections. Also wrap exposed copper on weapon ESC terminals.</div>
+        <div class="part-price">~$2</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-heat-shrink-tubing-assortment.html">aliexpress.com — "heat shrink tubing assortment"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;1g</div>
+        <div class="part-name">Double-Sided Foam Tape (3M type)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">Thin double-sided foam tape (1mm thick) for mounting the Malenki HV PCB and weapon ESC to the chassis floor. Provides vibration damping critical for electronics longevity in a spinner. 20mm width, 1m long. This is your cheap vibration isolation solution.</div>
+        <div class="part-price">~$2</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-double-sided-foam-tape-1mm.html">aliexpress.com — "double sided foam tape 1mm"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">&lt;2g</div>
+        <div class="part-name">5mm ID 10mm OD Flanged Bearing (×2) + 2mm Shaft</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">MF105ZZ miniature flanged bearings (5×10×4mm) if your chassis design supports bearing-mounted weapon shaft. Also buy a 2mm diameter stainless steel shaft rod (100mm) for weapon axle if using a two-bearing horizontal bar setup instead of direct motor mount. Optional but improves weapon retention.</div>
+        <div class="part-price">~$3</div>
+        <a class="part-link" href="https://www.aliexpress.com/w/wholesale-MF105ZZ-miniature-bearing.html">aliexpress.com — "MF105ZZ flanged bearing"</a>
+      </div>
+
+      <div class="part-card aliexpress">
+        <div class="part-weight">~120–130g (printed)</div>
+        <div class="part-name">Chassis 3D Print (PLA+ or PETG filament)</div>
+        <span class="part-source ali">ALIEXPRESS</span>
+        <div class="part-detail">If you don't have a printer, AliExpress has cheap 3D print services, or use a local Makespace. The Gyrator V2 chassis STL is free on Thingiverse. Print in PLA+ or PETG at 4+ walls, 50%+ infill. Approximate filament cost: ~200g spool section. Color doesn't matter for combat, but bright colors help judges track your bot.</div>
+        <div class="part-price">~$5 filament cost</div>
+        <a class="part-link" href="https://www.thingiverse.com/search?q=gyrator+fairyweight">thingiverse.com — search "Gyrator V2 fairyweight"</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  
+<!-- ROBOT IMAGE DESCRIPTION -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number">13</div>
+      <h2>Bot Visualization</h2>
+    </div>
+
+    <!-- SVG rendered bot art -->
+    <div style="display:flex;justify-content:center;margin:20px 0;">
+      <svg width="580" height="380" viewBox="0 0 580 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="arenaGlow" cx="50%" cy="60%" r="50%">
+            <stop offset="0%" stop-color="#1a0505"/>
+            <stop offset="100%" stop-color="#070707"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="barGlow">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <!-- spin blur radial -->
+          <radialGradient id="spinBlur" cx="50%" cy="50%" r="50%">
+            <stop offset="30%" stop-color="rgba(255,214,0,0)"/>
+            <stop offset="85%" stop-color="rgba(255,214,0,0.12)"/>
+            <stop offset="100%" stop-color="rgba(255,214,0,0)"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Floor/arena -->
+        <rect width="580" height="380" fill="url(#arenaGlow)"/>
+        <!-- Floor grid -->
+        <g stroke="rgba(255,32,32,0.07)" stroke-width="0.5">
+          <line x1="0" y1="50" x2="580" y2="50"/><line x1="0" y1="100" x2="580" y2="100"/>
+          <line x1="0" y1="150" x2="580" y2="150"/><line x1="0" y1="200" x2="580" y2="200"/>
+          <line x1="0" y1="250" x2="580" y2="250"/><line x1="0" y1="300" x2="580" y2="300"/>
+          <line x1="0" y1="350" x2="580" y2="350"/>
+          <line x1="60" y1="0" x2="60" y2="380"/><line x1="120" y1="0" x2="120" y2="380"/>
+          <line x1="180" y1="0" x2="180" y2="380"/><line x1="240" y1="0" x2="240" y2="380"/>
+          <line x1="300" y1="0" x2="300" y2="380"/><line x1="360" y1="0" x2="360" y2="380"/>
+          <line x1="420" y1="0" x2="420" y2="380"/><line x1="480" y1="0" x2="480" y2="380"/>
+          <line x1="540" y1="0" x2="540" y2="380"/>
+        </g>
+        <!-- Shadow under bot -->
+        <ellipse cx="290" cy="290" rx="130" ry="20" fill="rgba(0,0,0,0.5)"/>
+
+        <!-- ======= SPINNING BAR (3/4 perspective) ======= -->
+        <!-- Spin motion blur ring -->
+        <ellipse cx="290" cy="220" rx="175" ry="20" fill="url(#spinBlur)"/>
+        <!-- Bar shadow on floor -->
+        <ellipse cx="290" cy="285" rx="160" ry="8" fill="rgba(255,180,0,0.07)"/>
+        <!-- The bar itself (tilted 3D perspective look) -->
+        <!-- rear part (darker, farther away) -->
+        <rect x="130" y="213" width="320" height="10" rx="3" fill="#8B6500" opacity="0.7"/>
+        <!-- front part (brighter, closer) -->
+        <rect x="130" y="219" width="320" height="12" rx="3"
+              fill="url(#barFill)" stroke="#FFD600" stroke-width="1.5" filter="url(#barGlow)"/>
+        <defs>
+          <linearGradient id="barFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFD600"/>
+            <stop offset="50%" stop-color="#EECC00"/>
+            <stop offset="100%" stop-color="#AA8800"/>
+          </linearGradient>
+        </defs>
+        <!-- Bar tips (chunky end-weights) -->
+        <rect x="120" y="210" width="22" height="22" rx="3" fill="#FFD600" filter="url(#barGlow)"/>
+        <rect x="438" y="210" width="22" height="22" rx="3" fill="#FFD600" filter="url(#barGlow)"/>
+        <!-- Sparks at tips -->
+        <circle cx="131" cy="221" r="3" fill="white" opacity="0.9"/>
+        <circle cx="449" cy="221" r="3" fill="white" opacity="0.9"/>
+        <!-- Spark lines -->
+        <line x1="120" y1="210" x2="104" y2="196" stroke="#FF8C00" stroke-width="1.5" opacity="0.7"/>
+        <line x1="122" y1="209" x2="110" y2="192" stroke="#FFD600" stroke-width="1" opacity="0.5"/>
+        <line x1="460" y1="210" x2="476" y2="196" stroke="#FF8C00" stroke-width="1.5" opacity="0.7"/>
+        <line x1="458" y1="209" x2="470" y2="192" stroke="#FFD600" stroke-width="1" opacity="0.5"/>
+
+        <!-- ======= CHASSIS (3/4 perspective) ======= -->
+        <!-- Top face -->
+        <rect x="200" y="200" width="180" height="80" rx="8"
+              fill="#1C1C1C" stroke="#FF2020" stroke-width="2" filter="url(#glow)"/>
+        <!-- Side face (right perspective) -->
+        <polygon points="380,200 400,215 400,295 380,280" fill="#141414" stroke="#AA0000" stroke-width="1"/>
+        <!-- Front face (bottom perspective) -->
+        <polygon points="200,280 380,280 400,295 220,295" fill="#161616" stroke="#880000" stroke-width="1"/>
+
+        <!-- Top details -->
+        <!-- MALENKI PCB outline -->
+        <rect x="230" y="215" width="70" height="40" rx="3" fill="#071A07" stroke="#00FF88" stroke-width="1.2"/>
+        <text x="265" y="232" fill="#00FF88" font-size="7" text-anchor="middle" font-family="Share Tech Mono,monospace">MALENKI</text>
+        <text x="265" y="243" fill="#00FF88" font-size="6" text-anchor="middle" font-family="Share Tech Mono,monospace">NANO HV</text>
+        <circle cx="236" cy="251" r="3" fill="#00FF88" opacity="0.6"/>
+
+        <!-- Battery -->
+        <rect x="310" y="218" width="60" height="35" rx="3" fill="#0A0A2A" stroke="#0088FF" stroke-width="1.2"/>
+        <text x="340" y="234" fill="#0088FF" font-size="7" text-anchor="middle" font-family="Share Tech Mono,monospace">2S</text>
+        <text x="340" y="244" fill="#0088FF" font-size="6" text-anchor="middle" font-family="Share Tech Mono,monospace">300mAh</text>
+
+        <!-- Weapon motor (on top front) -->
+        <circle cx="290" cy="205" r="16" fill="#1A0800" stroke="#FF4400" stroke-width="2" filter="url(#glow)"/>
+        <circle cx="290" cy="205" r="8" fill="#111" stroke="#FF6600" stroke-width="1"/>
+        <text x="290" y="201" fill="#FF4400" font-size="5.5" text-anchor="middle" font-family="Share Tech Mono,monospace">1806</text>
+        <text x="290" y="210" fill="#FF4400" font-size="5" text-anchor="middle" font-family="Share Tech Mono,monospace">2300KV</text>
+
+        <!-- ======= WHEELS (3/4) ======= -->
+        <!-- Left wheel -->
+        <ellipse cx="205" cy="265" rx="14" ry="28" fill="#111" stroke="#FF6B00" stroke-width="2"/>
+        <ellipse cx="205" cy="265" rx="8" ry="18" fill="#1A1A1A" stroke="#555" stroke-width="1"/>
+        <!-- Right wheel -->
+        <ellipse cx="385" cy="265" rx="14" ry="28" fill="#111" stroke="#FF6B00" stroke-width="2"/>
+        <ellipse cx="385" cy="265" rx="8" ry="18" fill="#1A1A1A" stroke="#555" stroke-width="1"/>
+
+        <!-- Ground reflection under wheels -->
+        <ellipse cx="205" cy="294" rx="14" ry="4" fill="rgba(255,107,0,0.2)"/>
+        <ellipse cx="385" cy="294" rx="14" ry="4" fill="rgba(255,107,0,0.2)"/>
+
+        <!-- ======= LED glow on chassis ======= -->
+        <rect x="200" y="200" width="180" height="4" rx="2" fill="#FF2020" opacity="0.6" filter="url(#glow)"/>
+
+        <!-- LABEL -->
+        <text x="290" y="336" fill="#FF2020" font-size="16" text-anchor="middle"
+              font-family="Orbitron,monospace" font-weight="700" filter="url(#glow)">GYRATOR MK2</text>
+        <text x="290" y="354" fill="#555" font-size="9" text-anchor="middle"
+              font-family="Share Tech Mono,monospace">150G USA FAIRYWEIGHT · HORIZONTAL BAR SPINNER</text>
+
+        <!-- Spark particles flying -->
+        <circle cx="108" cy="185" r="2" fill="#FFD600" opacity="0.8"/>
+        <circle cx="100" cy="178" r="1.5" fill="#FF8C00" opacity="0.6"/>
+        <circle cx="115" cy="175" r="1" fill="#FFF" opacity="0.5"/>
+        <circle cx="472" cy="185" r="2" fill="#FFD600" opacity="0.8"/>
+        <circle cx="480" cy="178" r="1.5" fill="#FF8C00" opacity="0.6"/>
+        <circle cx="465" cy="175" r="1" fill="#FFF" opacity="0.5"/>
+      </svg>
+    </div>
+    <p style="text-align:center;font-family:'Share Tech Mono',monospace;font-size:11px;color:#555;">GYRATOR MK2 · 3/4 PERSPECTIVE RENDER · WEAPON SPINNING AT FULL SPEED</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    TEAM SCLICED DICE'S DICE SCLICER V0.2 BUILD · SPARC RULES COMPLIANT · MALENKI NANO HV + BE1806 + N20 MINI SPARK · USA 150G CLASS<br>
+    Chassis: Easiest 150g spinner combat robot(Thingiverse — free STL) · Radio: FlySky FS-i6 AFHDS2A · Budget: ~$50 / $160 · Weight: ~146g / 150g max<br>
+    All prices approximate as of 2025– late aprill 2026. Verify weights on a calibrated scale before competing. Combat robotics is inherently dangerous — always follow SPARC safety rules.
+  </div>
+</footer>
+
+</body>
+</html>
